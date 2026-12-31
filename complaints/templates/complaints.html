@@ -1,0 +1,449 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Complaints | CivicConnect</title>
+
+    <link rel="stylesheet" href="{% static 'css/complaints.css' %}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="{% url 'home' %}" class="logo">
+          <div class="logo-icon">✦</div>
+          <div>
+            <h2>Civic<span>Connect</span></h2>
+            <small>SMART PUBLIC SERVICES</small>
+          </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="{% url 'home' %}">Home</a>
+          <a href="{% url 'citizen_dashboard' %}">Dashboard</a>
+          <a href="{% url 'accounts' %}">Accounts</a>
+          <a href="{% url 'complaints' %}" class="active">Complaints</a>
+          <a href="{% url 'departments' %}">Departments</a>
+        </nav>
+
+        <div class="nav-buttons">
+          {% if request.session.citizen_id %}
+
+          <span class="welcome-user">
+            Welcome, {{ request.session.citizen_username }}
+          </span>
+
+          <a href="{% url 'logout' %}" class="logout-btn"> Logout </a>
+
+          {% else %}
+
+          <a href="{% url 'login' %}" class="login-btn"> Login </a>
+
+          <a href="{% url 'signup' %}" class="signup-btn"> Get Started ↗ </a>
+
+          {% endif %}
+        </div>
+
+        <button class="menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="complaint-hero">
+      <div class="hero-content">
+        <span class="hero-tag">✦ YOUR VOICE MATTERS</span>
+
+        <h1>
+          Report Issues.<br />
+          <span>Create Change.</span>
+        </h1>
+
+        <p>
+          Help us build a cleaner, safer and smarter community. Report public
+          problems and let the concerned departments take action.
+        </p>
+
+        <a href="#report-form" class="hero-btn">
+          Report an Issue <span>→</span>
+        </a>
+
+        <div class="hero-stats">
+          <div>
+            <h3>24/7</h3>
+            <p>Online Reporting</p>
+          </div>
+          <div>
+            <h3>Easy</h3>
+            <p>Complaint Process</p>
+          </div>
+          <div>
+            <h3>Direct</h3>
+            <p>Citizen Participation</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-card main-visual">
+          <div class="visual-icon">📢</div>
+          <h3>Make Your Voice Heard</h3>
+          <p>Every complaint is an opportunity to improve our community.</p>
+
+          <div class="visual-status"><span></span> Community First</div>
+        </div>
+
+        <div class="floating-card floating-one">
+          <span>📍</span>
+          <div>
+            <strong>Report Locally</strong>
+            <small>Identify public issues</small>
+          </div>
+        </div>
+
+        <div class="floating-card floating-two">
+          <span>✓</span>
+          <div>
+            <strong>Take Action</strong>
+            <small>Support positive change</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLAINT CATEGORIES -->
+
+    <section class="categories-section">
+      <div class="section-heading">
+        <span class="section-tag">REPORT ANY ISSUE</span>
+        <h2>What problem are you facing?</h2>
+        <p>Select the category that best describes your complaint.</p>
+      </div>
+
+      <div class="category-grid">
+        <div class="category-card">
+          <div class="category-icon">🛣️</div>
+          <h3>Roads & Potholes</h3>
+          <p>Damaged roads, potholes and traffic-related issues.</p>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">💧</div>
+          <h3>Water Supply</h3>
+          <p>Water leakage, shortage and drainage problems.</p>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">💡</div>
+          <h3>Electricity</h3>
+          <p>Power cuts, damaged wires and electrical issues.</p>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">🗑️</div>
+          <h3>Sanitation</h3>
+          <p>Garbage collection and cleanliness problems.</p>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">🚦</div>
+          <h3>Streetlights</h3>
+          <p>Non-working streetlights and public lighting issues.</p>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">🌳</div>
+          <h3>Public Spaces</h3>
+          <p>Park maintenance and damaged public facilities.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORT FORM -->
+
+    <section class="report-section" id="report-form">
+      <div class="report-container">
+        <div class="report-info">
+          <span class="section-tag">SUBMIT YOUR COMPLAINT</span>
+
+          <h2>
+            Let's solve the problem
+            <span>together.</span>
+          </h2>
+
+          <p>
+            Share the details of the issue you have noticed. Our complaint
+            system will help organize the information for the relevant
+            department.
+          </p>
+
+          <div class="report-benefit">
+            <span>✓</span>
+            Easy complaint submission
+          </div>
+
+          <div class="report-benefit">
+            <span>✓</span>
+            Clear issue descriptions
+          </div>
+
+          <div class="report-benefit">
+            <span>✓</span>
+            Better communication with departments
+          </div>
+
+          <div class="help-card">
+            <span>💬</span>
+            <div>
+              <h4>Need help?</h4>
+              <p>
+                Provide accurate details so your issue can be understood
+                properly.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="report-form-card">
+          <div class="form-title">
+            <h3>Complaint Details</h3>
+            <p>Fill in the information below.</p>
+          </div>
+
+          {% if messages %} {% for message in messages %}
+          <div class="form-alert {{ message.tags }}">{{ message }}</div>
+          {% endfor %} {% endif %}
+
+          <form
+            method="POST"
+            action="{% url 'complaints' %}"
+            enctype="multipart/form-data"
+          >
+            {% csrf_token %}
+
+            <div class="input-group">
+              <label>Complaint Title</label>
+              <input
+                type="text"
+                name="title"
+                placeholder="e.g. Damaged road near main market"
+                required
+              />
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label>Issue Category</label>
+
+                <select name="category" required>
+                  <option value="">Select Category</option>
+                  <option value="Roads & Potholes">Roads & Potholes</option>
+                  <option value="Water Supply">Water Supply</option>
+                  <option value="Electricity">Electricity</option>
+                  <option value="Sanitation">Sanitation</option>
+                  <option value="Streetlights">Streetlights</option>
+                  <option value="Public Spaces">Public Spaces</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label>Priority</label>
+
+                <select name="priority" required>
+                  <option value="">Select Priority</option>
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Location</label>
+              <input
+                type="text"
+                name="location"
+                placeholder="Enter area, street or landmark"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label>Describe the Problem</label>
+              <textarea
+                name="description"
+                rows="5"
+                placeholder="Explain the issue in detail..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="input-group">
+              <label>Upload Image (Optional)</label>
+              <input type="file" name="image" accept="image/*" />
+              <small class="input-hint"
+                >Upload a photo that helps explain the issue.</small
+              >
+            </div>
+
+            {% if request.session.citizen_id %}
+
+            <button type="submit" class="submit-btn">
+              Submit Complaint <span>→</span>
+            </button>
+
+            {% else %}
+
+            <a href="{% url 'login' %}" class="submit-btn login-required">
+              Login to Submit Complaint →
+            </a>
+
+            {% endif %}
+
+            <p class="form-note">
+              🔒 Your complaint details will be handled responsibly.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="process-section">
+      <div class="section-heading">
+        <span class="section-tag">SIMPLE PROCESS</span>
+        <h2>How complaint reporting works</h2>
+        <p>Four simple steps to help improve your community.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-card">
+          <span class="step-number">01</span>
+          <div class="process-icon">📝</div>
+          <h3>Submit Issue</h3>
+          <p>Describe the problem and provide its location.</p>
+        </div>
+
+        <div class="process-card">
+          <span class="step-number">02</span>
+          <div class="process-icon">🔍</div>
+          <h3>Review</h3>
+          <p>The complaint can be reviewed by the responsible team.</p>
+        </div>
+
+        <div class="process-card">
+          <span class="step-number">03</span>
+          <div class="process-icon">⚙️</div>
+          <h3>Take Action</h3>
+          <p>The concerned department works on resolving the issue.</p>
+        </div>
+
+        <div class="process-card">
+          <span class="step-number">04</span>
+          <div class="process-icon">✅</div>
+          <h3>Resolution</h3>
+          <p>Follow the complaint status as it progresses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+
+    <section class="complaint-cta">
+      <div>
+        <span>✦ TOGETHER WE CAN MAKE A DIFFERENCE</span>
+        <h2>A better community starts with your voice.</h2>
+        <p>
+          Don't ignore a public issue. Report it and become part of the
+          solution.
+        </p>
+      </div>
+
+      <a href="#report-form">Report an Issue →</a>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="footer" id="contact">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="{% url 'home' %}" class="logo">
+            <div class="logo-icon">✦</div>
+            <div>
+              <h2>Civic<span>Connect</span></h2>
+              <small>SMART PUBLIC SERVICES</small>
+            </div>
+          </a>
+
+          <p>
+            Empowering citizens, connecting communities and creating smarter
+            public services.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Explore</h3>
+          <a href="{% url 'home' %}">Home</a>
+          <a href="{% url 'citizen_dashboard' %}">Dashboard</a>
+          <a href="{% url 'accounts' %}">Accounts</a>
+          <a href="{% url 'complaints' %}">Complaints</a>
+          <a href="{% url 'departments' %}">Department</a>
+        </div>
+
+        <div class="footer-links">
+          <h3>About Us</h3>
+          <a href="{% url 'home' %}#about">Our Story</a>
+          <a href="{% url 'home' %}#goals">Our Goals</a>
+          <a href="{% url 'home' %}#working">How It Works</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Our Purpose</h3>
+          <p>
+            Building a better tomorrow through smarter citizen participation.
+          </p>
+          <span class="footer-highlight">Your Voice Matters. ✦</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 CivicConnect. All Rights Reserved.</p>
+        <p>Designed for a Better Community.</p>
+      </div>
+    </footer>
+
+    <!-- MOBILE NAVIGATION SCRIPT -->
+
+    <script>
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      menuToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("show");
+
+        menuToggle.innerHTML = navLinks.classList.contains("show") ? "✕" : "☰";
+      });
+
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", function () {
+          navLinks.classList.remove("show");
+          menuToggle.innerHTML = "☰";
+        });
+      });
+    </script>
+  </body>
+</html>

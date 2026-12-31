@@ -1,0 +1,505 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Departments | CivicConnect</title>
+
+    <link rel="stylesheet" href="{% static 'css/departments.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="{% url 'home' %}" class="logo">
+            <div class="logo-icon">✦</div>
+            <div>
+                <h2>Civic<span>Connect</span></h2>
+                <small>SMART PUBLIC SERVICES</small>
+            </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'citizen_dashboard' %}">Dashboard</a>
+            <a href="{% url 'accounts' %}">Accounts</a>
+            <a href="{% url 'complaints' %}">Complaints</a>
+            <a href="{% url 'departments' %}" class="active">Departments</a>
+        </nav>
+
+        <div class="nav-buttons">
+
+            {% if request.session.citizen_id %}
+
+                <span class="welcome-user">
+                    Welcome, {{ request.session.citizen_username }}
+                </span>
+
+                <a href="{% url 'logout' %}" class="logout-btn">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="login-btn">Login</a>
+
+                <a href="{% url 'signup' %}" class="signup-btn">
+                    Get Started ↗
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <button class="menu-toggle" id="menuToggle">☰</button>
+
+    </div>
+</header>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="department-hero">
+
+    <div class="hero-content">
+
+        <span class="section-tag">PUBLIC SERVICE NETWORK</span>
+
+        <h1>
+            Meet the Teams<br>
+            Behind <span>Our City.</span>
+        </h1>
+
+        <p>
+            Find the right department for your public issue.
+            Connect with responsible teams and help make
+            your community cleaner, safer and better.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#department-list" class="primary-btn">
+                Explore Departments →
+            </a>
+
+            <a href="{% url 'complaints' %}" class="secondary-btn">
+                Report an Issue
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="visual-circle">
+            <div class="building-icon">🏛️</div>
+        </div>
+
+        <div class="floating-info info-one">
+            <span>✦</span>
+            <div>
+                <strong>Public Services</strong>
+                <small>Connected departments</small>
+            </div>
+        </div>
+
+        <div class="floating-info info-two">
+            <span>✓</span>
+            <div>
+                <strong>Citizen Support</strong>
+                <small>Working for your city</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats-section">
+
+    <div class="stat-box">
+        <div class="stat-icon">🏢</div>
+        <div>
+            <h2>{{ total_departments }}</h2>
+            <p>Active Departments</p>
+        </div>
+    </div>
+
+    <div class="stat-box">
+        <div class="stat-icon">🤝</div>
+        <div>
+            <h2>Citizen</h2>
+            <p>First Approach</p>
+        </div>
+    </div>
+
+    <div class="stat-box">
+        <div class="stat-icon">✦</div>
+        <div>
+            <h2>One Platform</h2>
+            <p>Connected Services</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ================= DEPARTMENT LIST ================= -->
+
+<main class="department-container" id="department-list">
+
+    <div class="section-heading">
+
+        <span class="section-tag">FIND THE RIGHT TEAM</span>
+
+        <h2>Explore Our Departments</h2>
+
+        <p>
+            Discover which department handles your issue
+            and find the information you need.
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH BAR -->
+
+    <form method="GET" action="{% url 'departments' %}" class="search-form">
+
+        <div class="search-box">
+
+            <span class="search-icon">⌕</span>
+
+            <input
+                type="text"
+                name="q"
+                value="{{ search }}"
+                placeholder="Search department, service or location..."
+            >
+
+            {% if search %}
+                <a href="{% url 'departments' %}" class="clear-search">
+                    Clear
+                </a>
+            {% endif %}
+
+            <button type="submit">Search</button>
+
+        </div>
+
+    </form>
+
+
+    <!-- DEPARTMENT CARDS -->
+
+    <div class="department-grid">
+
+        {% for department in department_list %}
+
+        <div class="department-card">
+
+            <div class="department-card-top">
+
+                <div class="department-icon">
+                    🏢
+                </div>
+
+                <span class="department-status">
+                    ● Active
+                </span>
+
+            </div>
+
+            <span class="department-category">
+                {{ department.category }}
+            </span>
+
+            <h3>{{ department.name }}</h3>
+
+            <p class="department-description">
+                {{ department.description }}
+            </p>
+
+            <div class="department-details">
+
+                {% if department.email %}
+                <div class="contact-row">
+                    <span>✉</span>
+                    <p>{{ department.email }}</p>
+                </div>
+                {% endif %}
+
+                {% if department.phone %}
+                <div class="contact-row">
+                    <span>☎</span>
+                    <p>{{ department.phone }}</p>
+                </div>
+                {% endif %}
+
+                <div class="contact-row">
+                    <span>⌖</span>
+                    <p>{{ department.office_address }}</p>
+                </div>
+
+                <div class="contact-row">
+                    <span>◷</span>
+                    <p>{{ department.working_hours }}</p>
+                </div>
+
+            </div>
+
+            <a href="{% url 'complaints' %}" class="department-link">
+                Report an Issue <span>→</span>
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">⌕</div>
+
+            {% if search %}
+                <h3>No Departments Found</h3>
+                <p>
+                    We couldn't find a department matching
+                    "{{ search }}". Try another search.
+                </p>
+            {% else %}
+                <h3>No Departments Available</h3>
+                <p>
+                    Department information will appear here
+                    once it has been added by the administrator.
+                </p>
+            {% endif %}
+
+            <a href="{% url 'departments' %}" class="primary-btn">
+                View All Departments
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+
+<!-- ================= PROCESS SECTION ================= -->
+
+<section class="process-section">
+
+    <div class="section-heading">
+
+        <span class="section-tag">SIMPLE AND TRANSPARENT</span>
+
+        <h2>How Departments Help You</h2>
+
+        <p>From reporting an issue to getting it resolved.</p>
+
+    </div>
+
+    <div class="process-grid">
+
+        <div class="process-card">
+            <div class="process-number">01</div>
+            <div class="process-icon">📝</div>
+            <h3>Report Your Issue</h3>
+            <p>
+                Submit your public issue through the
+                CivicConnect complaint form.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">02</div>
+            <div class="process-icon">🏢</div>
+            <h3>Department Review</h3>
+            <p>
+                The responsible department reviews
+                the complaint and its details.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">03</div>
+            <div class="process-icon">⚙️</div>
+            <h3>Take Action</h3>
+            <p>
+                The department works on the reported
+                public issue.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">04</div>
+            <div class="process-icon">✓</div>
+            <h3>Issue Resolution</h3>
+            <p>
+                Track the complaint status through
+                your citizen dashboard.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="department-cta">
+
+    <div>
+        <span>YOUR CITY. YOUR RESPONSIBILITY.</span>
+
+        <h2>Have an Issue? Let's Solve It Together.</h2>
+
+        <p>
+            Your participation helps departments build
+            a better community.
+        </p>
+    </div>
+
+    <a href="{% url 'complaints' %}">
+        Submit a Complaint →
+    </a>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+
+            <a href="{% url 'home' %}" class="logo">
+                <div class="logo-icon">✦</div>
+
+                <div>
+                    <h2>Civic<span>Connect</span></h2>
+                    <small>SMART PUBLIC SERVICES</small>
+                </div>
+            </a>
+
+            <p>
+                Empowering citizens, connecting communities
+                and creating smarter public services.
+            </p>
+
+            <div class="social-links">
+                <a href="#">in</a>
+                <a href="#">f</a>
+                <a href="#">𝕏</a>
+                <a href="#">◎</a>
+            </div>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Explore</h3>
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'citizen_dashboard' %}">Dashboard</a>
+            <a href="{% url 'accounts' %}">Accounts</a>
+            <a href="{% url 'complaints' %}">Complaints</a>
+            <a href="{% url 'departments' %}">Departments</a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>About Us</h3>
+
+            <a href="{% url 'home' %}">Our Story</a>
+            <a href="{% url 'home' %}">Our Goals</a>
+            <a href="{% url 'home' %}">How It Works</a>
+            <a href="{% url 'home' %}">Contact</a>
+
+        </div>
+
+
+        <div class="footer-contact">
+
+            <h3>Our Purpose</h3>
+
+            <p>
+                Building a smarter and more responsible
+                community through citizen participation.
+            </p>
+
+            <div class="purpose-text">
+                Your Voice Matters. ✦
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>© 2026 CivicConnect. All rights reserved.</p>
+
+        <p>Designed for a Better Community.</p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= MOBILE NAV ================= -->
+
+<script>
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function () {
+
+    navLinks.classList.toggle("show");
+
+    menuToggle.innerHTML =
+        navLinks.classList.contains("show") ? "✕" : "☰";
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", function () {
+
+        navLinks.classList.remove("show");
+        menuToggle.innerHTML = "☰";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
